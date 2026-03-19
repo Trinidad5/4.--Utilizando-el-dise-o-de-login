@@ -1,0 +1,133 @@
+package eeeeeeeeeeeeee;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+
+public class VentanaLoginRegistro extends JFrame {
+
+    public VentanaLoginRegistro() {
+        setTitle("Mi ventana");
+        setSize(800, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(1, 2));
+
+        // PANEL LOGIN
+        JPanel panelLogin = new JPanel();
+        panelLogin.setBackground(new Color(200, 200, 200)); // gris 
+        panelLogin.setLayout(null);
+
+        JLabel tituloLogin = new JLabel("ACCEDER");
+        tituloLogin.setBounds(120, 20, 200, 30);
+        panelLogin.add(tituloLogin);
+
+        JLabel userLabel = new JLabel("Nombre de usuario:");
+        userLabel.setBounds(20, 80, 150, 20);
+        panelLogin.add(userLabel);
+
+        JTextField userField = new JTextField();
+        userField.setBounds(20, 100, 200, 25);
+        panelLogin.add(userField);
+
+        JLabel passLabel = new JLabel("Contraseña:");
+        passLabel.setBounds(20, 140, 150, 20);
+        panelLogin.add(passLabel);
+
+        JPasswordField passField = new JPasswordField();
+        passField.setBounds(20, 160, 200, 25);
+        panelLogin.add(passField);
+
+        JCheckBox recordar = new JCheckBox("Recordarme");
+        recordar.setBounds(20, 190, 120, 20);
+        panelLogin.add(recordar);
+
+        JButton botonLogin = new JButton("Acceder");
+        botonLogin.setBounds(80, 230, 120, 30);
+        panelLogin.add(botonLogin);
+
+        
+        botonLogin.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                String usuario = userField.getText();
+                String password = new String(passField.getPassword());
+
+                if (usuario.isEmpty() || password.isEmpty()) {
+                    JOptionPane.showMessageDialog(null, "Completa todos los campos", "error", JOptionPane.ERROR_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Login exitoso", "Correcto", JOptionPane.INFORMATION_MESSAGE);
+                }
+            }
+        });
+
+        
+        JPanel panelRegistro = new JPanel();
+        panelRegistro.setBackground(new Color(100, 180, 200)); // azul 
+        panelRegistro.setLayout(null);
+
+        JLabel tituloRegistro = new JLabel("REGISTRO");
+        tituloRegistro.setBounds(120, 20, 200, 30);
+        panelRegistro.add(tituloRegistro);
+
+        JLabel userRegLabel = new JLabel("Nombre de usuario:");
+        userRegLabel.setBounds(20, 80, 150, 20);
+        panelRegistro.add(userRegLabel);
+
+        JTextField userRegField = new JTextField();
+        userRegField.setBounds(20, 100, 200, 25);
+        panelRegistro.add(userRegField);
+
+        JLabel bioLabel = new JLabel("Bio:");
+        bioLabel.setBounds(20, 140, 150, 20);
+        panelRegistro.add(bioLabel);
+
+        JTextArea bioArea = new JTextArea();
+        bioArea.setBounds(20, 160, 200, 60);
+        panelRegistro.add(bioArea);
+
+        JLabel prefLabel = new JLabel("Preferencias:");
+        prefLabel.setBounds(20, 230, 150, 20);
+        panelRegistro.add(prefLabel);
+
+        JCheckBox dulce = new JCheckBox("Dulce");
+        dulce.setBounds(20, 250, 80, 20);
+        panelRegistro.add(dulce);
+
+        JCheckBox salado = new JCheckBox("Salado");
+        salado.setBounds(100, 250, 80, 20);
+        panelRegistro.add(salado);
+
+        JCheckBox saludable = new JCheckBox("Saludable");
+        saludable.setBounds(180, 250, 100, 20);
+        panelRegistro.add(saludable);
+
+        JLabel terminosLabel = new JLabel("Terminos:");
+        terminosLabel.setBounds(20, 280, 150, 20);
+        panelRegistro.add(terminosLabel);
+
+        JRadioButton aceptar = new JRadioButton("Acepto");
+        aceptar.setBounds(20, 300, 80, 20);
+
+        JRadioButton noAceptar = new JRadioButton("No acepto");
+        noAceptar.setBounds(100, 300, 100, 20);
+
+        ButtonGroup grupo = new ButtonGroup();
+        grupo.add(aceptar);
+        grupo.add(noAceptar);
+
+        panelRegistro.add(aceptar);
+        panelRegistro.add(noAceptar);
+
+        JButton crearCuenta = new JButton("Crear cuenta");
+        crearCuenta.setBounds(60, 330, 150, 30);
+        panelRegistro.add(crearCuenta);
+
+        add(panelLogin);
+        add(panelRegistro);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            new VentanaLoginRegistro().setVisible(true);
+        });
+    }
+}
